@@ -54,7 +54,7 @@ function App() {
             Universal <span className="bg-[length:200%_200%] bg-gradient-to-r from-primary via-secondary to-primary text-transparent bg-clip-text animate-gradient drop-shadow-sm">Downloader</span>
           </h1>
           <p className="text-textMuted text-lg md:text-xl max-w-2xl font-light">
-            Download your favorite videos and audio from YouTube and Instagram in the highest quality instantly.
+            Download your favorite videos and audio from YouTube, Instagram, and Facebook in the highest quality instantly.
           </p>
         </header>
 

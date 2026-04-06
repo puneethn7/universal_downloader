@@ -60,6 +60,10 @@ const downloadStream = (url, format = 'best') => {
     formatArg = 'best';
   } else if (format === 'mp3' || format === 'audio') {
     formatArg = 'bestaudio/best';
+  } else if (format && format.startsWith('res-')) {
+    const res = format.split('-')[1];
+    // Fallback to 'best' if the requested resolution pre-merged is not available
+    formatArg = `best[height<=${res}]/best`;
   } else if (format && format !== 'best') {
     formatArg = `${format}`;
   }

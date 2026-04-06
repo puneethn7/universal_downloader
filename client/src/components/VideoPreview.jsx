@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 const VideoPreview = ({ info }) => {
   const [downloadingFormat, setDownloadingFormat] = useState(null);
+  const [videoQuality, setVideoQuality] = useState('mp4');
 
   const formatDuration = (seconds) => {
     if (!seconds) return 'Unknown';
@@ -68,12 +69,25 @@ const VideoPreview = ({ info }) => {
         </div>
 
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-textMuted/80 font-medium tracking-wide uppercase mb-1">Choose download format:</p>
+          <div className="flex justify-between items-center mb-1">
+            <p className="text-sm text-textMuted/80 font-medium tracking-wide uppercase">Choose format & quality:</p>
+            <select 
+              value={videoQuality}
+              onChange={(e) => setVideoQuality(e.target.value)}
+              className="bg-white/5 border border-white/20 rounded-lg text-xs px-3 py-1.5 text-white outline-none focus:border-primary/50 font-medium"
+            >
+              <option value="mp4" className="bg-[#1a1a2e]">Auto (Highest)</option>
+              <option value="res-1080" className="bg-[#1a1a2e]">1080p</option>
+              <option value="res-720" className="bg-[#1a1a2e]">720p</option>
+              <option value="res-480" className="bg-[#1a1a2e]">480p</option>
+              <option value="res-360" className="bg-[#1a1a2e]">360p</option>
+            </select>
+          </div>
           
           <div className="grid grid-cols-2 gap-4">
             {/* Best Video */}
             <button 
-              onClick={() => handleDownload('mp4')}
+              onClick={() => handleDownload(videoQuality)}
               disabled={!!downloadingFormat}
               className="flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-primary/60 transition-all duration-300 group shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_0_25px_rgba(255,46,147,0.4)] active:scale-95"
             >
@@ -86,7 +100,7 @@ const VideoPreview = ({ info }) => {
                   <span className="text-[11px] text-textMuted uppercase tracking-wider">MP4 Format</span>
                 </div>
               </div>
-              {downloadingFormat === 'mp4' ? <ArrowDownCircle className="animate-bounce text-primary drop-shadow-[0_0_8px_rgba(255,46,147,0.8)]" size={24} /> : <Download size={20} className="text-textMuted group-hover:text-primary transition-colors" />}
+              {downloadingFormat === videoQuality ? <ArrowDownCircle className="animate-bounce text-primary drop-shadow-[0_0_8px_rgba(255,46,147,0.8)]" size={24} /> : <Download size={20} className="text-textMuted group-hover:text-primary transition-colors" />}
             </button>
 
             {/* Audio Only */}

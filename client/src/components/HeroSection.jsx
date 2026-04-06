@@ -71,7 +71,7 @@ const HeroSection = ({ onInfoFetched }) => {
           <input
             type="url"
             className="flex-1 bg-transparent border-none outline-none text-xl px-3 placeholder:text-textMuted/40 text-white w-full placeholder:font-light focus:placeholder:opacity-30 transition-all font-medium"
-            placeholder="Paste YouTube or Instagram link here..."
+            placeholder="Paste YouTube, Instagram or FB link here..."
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             required
